@@ -1,10 +1,10 @@
 # SteamRoller Project Status
 
-Last updated: 2026-11-20
+Last updated: 2026-12-19
 
-Current version: **0.3.4**
+Current version: **0.3.5**
 
-Status: version 0.3.4 released; core update and reboot workflows validated on
+Status: version 0.3.5 released; core update and reboot workflows validated on
 real RHEL 9 systems, RHEL 7 assessment implemented, and full RHEL 7/8 managed-
 host validation pending
 
@@ -39,7 +39,8 @@ steamroller precheck ENVIRONMENT [--host HOST ...]
 steamroller repo-off ENVIRONMENT [--host HOST ...]
 steamroller reboot ENVIRONMENT --host HOST [--host HOST ...]
 steamroller update ENVIRONMENT --host HOST
-steamroller status
+steamroller status [--host HOST]
+steamroller diff --host HOST --from RUN_ID --to RUN_ID
 ```
 
 Every command is also available through the official `strl` short command,
@@ -235,7 +236,7 @@ Configuration is validated before contacting managed hosts.
 - native DNF terminal display and manual confirmation;
 - automated tests for PostgreSQL unit detection and update-option completion.
 
-The 0.3.4 workflow, including interactive DNF update and controlled force mode,
+The 0.3.5 workflow, including interactive DNF update and controlled force mode,
 has been exercised successfully by the operator. PostgreSQL unit restoration still
 requires validation on a non-production host containing a customized unit.
 
@@ -264,7 +265,8 @@ requires validation on a non-production host containing a customized unit.
 - complete RPM build and clean installation testing;
 - validate PostgreSQL unit `backup` and `restore` modes on a non-production host;
 - validate a sequential reboot of multiple selected non-production hosts;
-- implement a dedicated postcheck and PRE/POST maintenance comparison.
+- validate explicit RUN-ID precheck comparison against representative
+  production-generated reports;
 
 ## Explicitly deferred
 

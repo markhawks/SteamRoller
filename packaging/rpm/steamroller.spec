@@ -1,5 +1,5 @@
 Name:           steamroller
-Version:        0.3.4
+Version:        0.3.5
 Release:        1%{?dist}
 Summary:        RHEL 7 assessment and safe RHEL 8/9 remote patching automation
 License:        AGPL-3.0-or-later
@@ -39,6 +39,7 @@ install -m 0755 scripts/render_summary.py %{buildroot}/opt/steamroller/scripts/r
 install -m 0755 scripts/show_config.py %{buildroot}/opt/steamroller/scripts/show_config.py
 install -m 0755 scripts/validate_config.py %{buildroot}/opt/steamroller/scripts/validate_config.py
 install -m 0755 scripts/list_reports.py %{buildroot}/opt/steamroller/scripts/list_reports.py
+install -m 0755 scripts/compare_reports.py %{buildroot}/opt/steamroller/scripts/compare_reports.py
 install -m 0755 scripts/manage_inventory.py %{buildroot}/opt/steamroller/scripts/manage_inventory.py
 install -m 0755 scripts/resolve_ssh_key.py %{buildroot}/opt/steamroller/scripts/resolve_ssh_key.py
 install -m 0755 scripts/inventory_hostnames.py %{buildroot}/opt/steamroller/scripts/inventory_hostnames.py
@@ -74,6 +75,10 @@ ln -s /opt/steamroller/bin/steamroller %{buildroot}%{_bindir}/strl
 %dir %{_localstatedir}/log/steamroller
 
 %changelog
+* Sat Dec 19 2026 SteamRoller Team <steamroller-project@users.noreply.github.com> - 0.3.5-1
+- Add explicit RUN-ID precheck comparison, host-filtered report status, and
+  PostgreSQL service PGDATA reporting
+
 * Fri Nov 20 2026 SteamRoller Team <root@localhost> - 0.3.4-1
 - Add RHEL 7 read-only precheck support, YUM transaction simulation, package
   health correlation, remediation guidance, and explicit update blocking

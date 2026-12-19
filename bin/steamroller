@@ -48,6 +48,7 @@ usage() {
         '       steamroller inventory {create|add|del|list} [options]' \
         '       steamroller doctor ENVIRONMENT' \
         '       steamroller status [--host HOST]' \
+        '       steamroller diff --host HOST --from RUN_ID --to RUN_ID' \
         '       steamroller version'
 }
 
@@ -63,6 +64,10 @@ fi
 
 if [[ "$action" == "status" ]]; then
     exec python3 "${APP_ROOT}/scripts/list_reports.py" --report-root "$REPORT_ROOT" "$@"
+fi
+
+if [[ "$action" == "diff" ]]; then
+    exec python3 "${APP_ROOT}/scripts/compare_reports.py" --report-root "$REPORT_ROOT" "$@"
 fi
 
 if [[ "$action" == "inventory" ]]; then

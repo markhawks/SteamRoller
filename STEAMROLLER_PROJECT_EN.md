@@ -371,6 +371,7 @@ wrapper:
 ./steamroller precheck test
 ./steamroller patch test
 ./steamroller status
+./steamroller diff --host node-a.example.test --from RUN_ID --to RUN_ID
 ```
 
 The wrapper only validates arguments and orchestrates Ansible; it must

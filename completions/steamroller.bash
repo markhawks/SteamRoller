@@ -58,6 +58,21 @@ _steamroller_report_hosts() {
     done
 }
 
+_steamroller_precheck_run_ids() {
+    local requested_host="$1"
+    local root host_directory host_name run_directory
+    root="$(_steamroller_report_root)" || return
+    for host_directory in "$root"/*; do
+        [[ -d "$host_directory" ]] || continue
+        host_name="${host_directory##*/}"
+        [[ "${host_name,,}" == "${requested_host,,}" ]] || continue
+        for run_directory in "$host_directory"/*; do
+            [[ -d "$run_directory" && -f "$run_directory/precheck.txt" ]] || continue
+            printf '%s\n' "${run_directory##*/}"
+        done
+    done
+}
+
 _steamroller_inventory_hosts() {
     local environment="$1"
     local root inventory executable source_root
@@ -100,7 +115,7 @@ _steamroller() {
     action="${COMP_WORDS[1]:-}"
 
     if (( COMP_CWORD == 1 )); then
-        COMPREPLY=( $(compgen -W 'precheck connectivity repo-off reboot update config inventory doctor status version' -- "$current") )
+        COMPREPLY=( $(compgen -W 'precheck connectivity repo-off reboot update config inventory doctor status diff version' -- "$current") )
         return
     fi
 
@@ -174,6 +189,22 @@ _steamroller() {
                 COMPREPLY=( $(compgen -W "$(_steamroller_report_hosts)" -- "$current") )
             else
                 COMPREPLY=( $(compgen -W '--host' -- "$current") )
+            fi
+            ;;
+        diff)
+            local selected_host="" word_index
+            for ((word_index=2; word_index<COMP_CWORD; word_index++)); do
+                if [[ "${COMP_WORDS[word_index]}" == "--host" ]] &&
+                   (( word_index + 1 < COMP_CWORD )); then
+                    selected_host="${COMP_WORDS[word_index+1]}"
+                fi
+            done
+            if [[ "$previous" == "--host" ]]; then
+                COMPREPLY=( $(compgen -W "$(_steamroller_report_hosts)" -- "$current") )
+            elif [[ "$previous" == "--from" || "$previous" == "--to" ]]; then
+                COMPREPLY=( $(compgen -W "$(_steamroller_precheck_run_ids "$selected_host")" -- "$current") )
+            else
+                COMPREPLY=( $(compgen -W '--host --from --to' -- "$current") )
             fi
             ;;
     esac

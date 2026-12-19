@@ -1,6 +1,6 @@
-# SteamRoller 0.3.4 Operator HOWTO
+# SteamRoller 0.3.5 Operator HOWTO
 
-This document describes every SteamRoller command available in version 0.3.4.
+This document describes every SteamRoller command available in version 0.3.5.
 Examples assume a source checkout in `/root/SteamRoller` and root execution.
 
 ## 1. Install the source command and completion
@@ -30,7 +30,7 @@ steamroller version
 Expected version:
 
 ```text
-0.3.4
+0.3.5
 ```
 
 The installer can be run repeatedly. It replaces its managed `.bashrc` block
@@ -410,7 +410,7 @@ Safety behavior:
 - mounts, kernel, uptime, and failed units are checked after reboot;
 - newly failed units produce a failed result.
 
-There is no `--all` reboot option in version 0.3.4; SteamRoller never expands
+There is no `--all` reboot option in version 0.3.5; SteamRoller never expands
 the command to the complete inventory implicitly.
 
 ## 13. Interactive single-host DNF update
@@ -602,6 +602,31 @@ Reports from a source checkout are stored in:
 
 ```text
 reports/SERVER_NAME/RUN_ID/
+```
+
+### Compare two explicit precheck reports
+
+The host and both RUN IDs are mandatory:
+
+```bash
+steamroller diff --host db-a01.ops.example \
+  --from 20261218T090000Z \
+  --to 20261219T090000Z
+```
+
+SteamRoller performs no automatic latest-run selection. It validates that the
+two RUN IDs are different, exist under the selected host, contain
+`precheck.txt`, and have readable `summary.json` files. The comparison is
+local and never contacts the managed host.
+
+The output always identifies `FROM RUN ID` and `TO RUN ID`. It compares the
+structured operational state while excluding run ID, timestamp, duration,
+suggested reboot command, and run-specific report paths. Tab completion is
+available for report hosts and their PRECHECK RUN IDs:
+
+```bash
+steamroller diff --host <TAB><TAB>
+steamroller diff --host db-a01.ops.example --from <TAB><TAB>
 ```
 
 ## 15. Satellite environment expectations

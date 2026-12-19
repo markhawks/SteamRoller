@@ -12,7 +12,7 @@ RHEL 10 control node. It provides
 multi-host prechecks, persistent evidence, repository safety controls, and a
 confirmed sequential multi-host reboot workflow.
 
-Current version: **0.3.4**
+Current version: **0.3.5**
 
 ## Highlights
 
@@ -24,6 +24,7 @@ Current version: **0.3.4**
 - Satellite Organization, Lifecycle Environment, Content View, and repository evidence;
 - custom `.repo` detection and explicit repository quarantine with local backup;
 - PostgreSQL package, provenance, and available-version reporting;
+- PostgreSQL service PGDATA reporting with non-default path warnings;
 - controlled sequential reboot of one or more selected inventory hosts with
   per-host PRE/POST validation;
 - interactive DNF update of exactly one inventory host with native confirmation;
@@ -34,6 +35,7 @@ Current version: **0.3.4**
 - inode thresholds applied only to local filesystems, with remote mounts listed
   as excluded evidence;
 - complete `dnf check` dependency errors displayed in the terminal summary.
+- explicit comparison of two operator-selected precheck RUN IDs.
 
 Precheck compares package-health findings with a read-only package transaction
 simulation. If `dnf check` reports an existing dependency issue but
@@ -128,7 +130,7 @@ steamroller inventory list
 Expected SteamRoller version:
 
 ```text
-0.3.4
+0.3.5
 ```
 
 Managed hosts:
@@ -378,6 +380,17 @@ Filter the local report list by host when needed:
 steamroller status --host db-a01.ops.example
 ```
 
+Compare two explicit precheck runs for the same host:
+
+```bash
+steamroller diff --host db-a01.ops.example \
+  --from 20261218T090000Z \
+  --to 20261219T090000Z
+```
+
+`--host`, `--from`, and `--to` are mandatory. SteamRoller never chooses runs
+automatically. Both RUN IDs are always printed in the comparison header.
+
 ## Configuration and security
 
 - global defaults: `config/steamroller.yml`;
@@ -402,6 +415,7 @@ threshold, precheck reports include a complete suggested reboot command.
 
 - [Complete command HOWTO](docs/HOWTO.md)
 - [Project status](PROJECT_STATUS.md)
+- [Version 0.3.5 release notes](docs/RELEASE_NOTES_0.3.5.md)
 - [Version 0.3.4 release notes](docs/RELEASE_NOTES_0.3.4.md)
 - [Version 0.3.3 release notes](docs/RELEASE_NOTES_0.3.3.md)
 - [Version 0.3.2 release notes](docs/RELEASE_NOTES_0.3.2.md)

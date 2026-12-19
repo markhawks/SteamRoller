@@ -4,7 +4,7 @@ Prepared: 2026-12-19
 
 ## Current release
 
-- Version: `0.3.4`
+- Version: `0.3.5`
 - Branch: `main`
 - License: AGPL-3.0-or-later
 - Source workflow validated primarily against real RHEL 9 systems.
@@ -28,9 +28,9 @@ Prepared: 2026-12-19
   resolvable pre-existing findings are warnings, while failed simulations and
   new post-update findings remain blocking.
 
-## Post-release changes on main
+## Version 0.3.5 work
 
-The following changes were completed and tested after the `0.3.4` release:
+The following changes are included in version `0.3.5`:
 
 - precheck reads the effective `postgresql.service` definition with
   `systemctl cat`;
@@ -48,9 +48,14 @@ The following changes were completed and tested after the `0.3.4` release:
 - status host matching is case-insensitive and Bash completion proposes hosts
   found in existing report directories;
 - `tests/test_list_reports.py` covers filtered and unfiltered report listing.
-
-These changes remain part of version `0.3.4` on `main`; no additional release
-tag was created.
+- `diff --host HOST --from RUN_ID --to RUN_ID` compares exactly two explicit
+  PRECHECK reports and never chooses runs automatically;
+- both RUN IDs are mandatory, validated, and always displayed in the result;
+- volatile report metadata is excluded while structured operational changes
+  remain visible;
+- Bash completion proposes report hosts and their PRECHECK RUN IDs;
+- `tests/test_compare_reports.py` covers mandatory arguments, validation,
+  normalization, and successful comparison.
 
 ## Open operational investigation
 

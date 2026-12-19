@@ -25,6 +25,7 @@ required_files=(
     scripts/show_config.py
     scripts/validate_config.py
     scripts/list_reports.py
+    scripts/compare_reports.py
     scripts/manage_inventory.py
     scripts/resolve_ssh_key.py
     scripts/inventory_hostnames.py
@@ -42,9 +43,11 @@ required_files=(
     docs/RELEASE_NOTES_0.3.2.md
     docs/RELEASE_NOTES_0.3.3.md
     docs/RELEASE_NOTES_0.3.4.md
+    docs/RELEASE_NOTES_0.3.5.md
     packaging/rpm/steamroller.spec
     tests/test_dnf_update.py
     tests/test_list_reports.py
+    tests/test_compare_reports.py
     tests/managed_os_policy.yml
     tests/rhel7_precheck_policy.yml
     tests/inode_mount_policy.yml
@@ -110,6 +113,7 @@ grep -q '^steamroller_uptime_high_days: 90$' config/steamroller.yml
 grep -q '^steamroller_uptime_critical_days: 200$' config/steamroller.yml
 grep -q -- 'update ENVIRONMENT --host HOST' bin/steamroller
 grep -q -- 'status \[--host HOST\]' bin/steamroller
+grep -q -- 'diff --host HOST --from RUN_ID --to RUN_ID' bin/steamroller
 grep -q -- '--preserve-postgresql-unit' bin/steamroller
 grep -q -- '--allow-dnf-check-failure' bin/steamroller
 grep -q -- '-F|--force|--Force' bin/steamroller
@@ -117,9 +121,9 @@ grep -q 'Suggested reboot command' scripts/render_summary.py
 grep -q 'POSTGRESQL DETAILS' roles/precheck/templates/precheck.txt.j2
 grep -q 'postgresql.txt' roles/precheck/tasks/main.yml
 grep -q 'Configured data directory' roles/precheck/templates/precheck.txt.j2
-grep -qx '0.3.4' VERSION
-grep -q '^Version:[[:space:]]*0.3.4$' packaging/rpm/steamroller.spec
-grep -q 'Current version: \*\*0.3.4\*\*' README.md
+grep -qx '0.3.5' VERSION
+grep -q '^Version:[[:space:]]*0.3.5$' packaging/rpm/steamroller.spec
+grep -q 'Current version: \*\*0.3.5\*\*' README.md
 grep -q 'RHEL 8.6+ control-node mini-HOWTO' README.md
 grep -q 'RHEL 7.0-7.9, RHEL 8.0-8.10, and RHEL 9.x' roles/precheck/tasks/main.yml
 grep -q 'Managed OS policy: RHEL 7.0-7.9 assessment' scripts/show_config.py
@@ -136,13 +140,14 @@ bash -n setup/manual/install-source-path.sh
 bash -n completions/steamroller.bash
 short_command_test_dir="$(mktemp -d /tmp/steamroller-short-command.XXXXXX)"
 ln -s "$project_root/bin/steamroller" "$short_command_test_dir/strl"
-"$short_command_test_dir/strl" version | grep -qx '0.3.4'
+"$short_command_test_dir/strl" version | grep -qx '0.3.5'
 unlink "$short_command_test_dir/strl"
 rmdir "$short_command_test_dir"
 python3 -m py_compile scripts/render_summary.py
 python3 -m py_compile scripts/show_config.py
 python3 -m py_compile scripts/validate_config.py
 python3 -m py_compile scripts/list_reports.py
+python3 -m py_compile scripts/compare_reports.py
 python3 -m py_compile scripts/manage_inventory.py
 python3 -m py_compile scripts/resolve_ssh_key.py
 python3 -m py_compile scripts/inventory_hostnames.py
@@ -153,6 +158,7 @@ python3 -m unittest tests/test_inventory_manager.py
 python3 -m unittest tests/test_ssh_key_resolver.py
 python3 -m unittest tests/test_dnf_update.py
 python3 -m unittest tests/test_list_reports.py
+python3 -m unittest tests/test_compare_reports.py
 ansible-playbook -i localhost, tests/managed_os_policy.yml >/dev/null
 ansible-playbook -i localhost, tests/rhel7_precheck_policy.yml >/dev/null
 ansible-playbook -i localhost, tests/inode_mount_policy.yml >/dev/null
