@@ -1,5 +1,7 @@
 # SteamRoller 0.3.5 Operator HOWTO
 
+[Versione italiana](HOWTO.it.md)
+
 This document describes every SteamRoller command available in version 0.3.5.
 Examples assume a source checkout in `/root/SteamRoller` and root execution.
 

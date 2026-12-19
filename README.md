@@ -414,6 +414,7 @@ threshold, precheck reports include a complete suggested reboot command.
 ## Documentation
 
 - [Complete command HOWTO](docs/HOWTO.md)
+- [Guida operativa completa in italiano](docs/HOWTO.it.md)
 - [Project status](PROJECT_STATUS.md)
 - [Version 0.3.5 release notes](docs/RELEASE_NOTES_0.3.5.md)
 - [Version 0.3.4 release notes](docs/RELEASE_NOTES_0.3.4.md)

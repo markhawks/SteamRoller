@@ -37,6 +37,7 @@ required_files=(
     completions/steamroller.bash
     ssh-keys/README.md
     docs/HOWTO.md
+    docs/HOWTO.it.md
     docs/RELEASE_NOTES_0.2.0.md
     docs/RELEASE_NOTES_0.3.0.md
     docs/RELEASE_NOTES_0.3.1.md
@@ -124,6 +125,9 @@ grep -q 'Configured data directory' roles/precheck/templates/precheck.txt.j2
 grep -qx '0.3.5' VERSION
 grep -q '^Version:[[:space:]]*0.3.5$' packaging/rpm/steamroller.spec
 grep -q 'Current version: \*\*0.3.5\*\*' README.md
+grep -q '# SteamRoller 0.3.5' docs/HOWTO.it.md
+grep -q 'Indice degli argomenti e dei comandi' docs/HOWTO.it.md
+grep -q 'steamroller diff --host' docs/HOWTO.it.md
 grep -q 'RHEL 8.6+ control-node mini-HOWTO' README.md
 grep -q 'RHEL 7.0-7.9, RHEL 8.0-8.10, and RHEL 9.x' roles/precheck/tasks/main.yml
 grep -q 'Managed OS policy: RHEL 7.0-7.9 assessment' scripts/show_config.py
