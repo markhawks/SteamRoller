@@ -58,6 +58,21 @@ The following changes are included in version `0.3.5`:
 - `tests/test_compare_reports.py` covers mandatory arguments, validation,
   normalization, and successful comparison.
 
+## Documentation and publication state
+
+- GitHub release `v0.3.5` is public and uses
+  `docs/RELEASE_NOTES_0.3.5.md`;
+- `README.md` and `README.it.md` document the same current version and control-
+  node policy;
+- RHEL 10 is the recommended control node, with RHEL 10.3 as the currently
+  exercised recommended baseline;
+- RHEL 8.10 is in current operational use through the source/Python 3.6
+  compatibility workflow; RHEL 9 remains supported;
+- `docs/HOWTO.md` and `docs/HOWTO.it.md` contain matching 17-section indexes,
+  the complete command synopsis, current options, and version `0.3.5`;
+- RPM metadata includes both README and HOWTO languages as documentation;
+- all public examples use fictitious names under reserved example domains.
+
 ## Open operational investigation
 
 - One Satellite-managed host reports its RHSM consumer name as an IPv4 address
@@ -83,6 +98,8 @@ ansible-playbook --syntax-check playbooks/00-connectivity.yml
 ansible-playbook --syntax-check playbooks/10-precheck.yml
 ansible-playbook --syntax-check playbooks/15-repo-off.yml
 ansible-playbook -i localhost, tests/postgresql_data_directory_policy.yml
+python3 -m unittest tests/test_list_reports.py
+python3 -m unittest tests/test_compare_reports.py
 ```
 
 ## Next priorities
@@ -90,7 +107,8 @@ ansible-playbook -i localhost, tests/postgresql_data_directory_policy.yml
 1. Validate the complete workflow against representative RHEL 8 managed hosts.
 2. Validate PostgreSQL unit `backup` and `restore` on a non-production host.
 3. Expand negative-path testing for DNF locks and damaged RPM dependencies.
-4. Build and test the first RPM on clean RHEL 9 and RHEL 10 systems.
+4. Build and test the first RPM on a clean RHEL 10 control node, then repeat
+   compatibility validation on RHEL 8.10 and RHEL 9.
 5. Define report retention and backup policy.
 
 Do not commit real inventories, reports, repository backups, or private SSH
