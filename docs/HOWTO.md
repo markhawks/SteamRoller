@@ -5,6 +5,44 @@
 This document describes every SteamRoller command available in version 0.3.5.
 Examples assume a source checkout in `/root/SteamRoller` and root execution.
 
+## Topics and command index
+
+1. [Source installation and Bash completion](#1-install-the-source-command-and-completion) — `install-source-path.sh`, `steamroller`, `strl`
+2. [Bash completion](#2-bash-completion) — `Tab` suggestions
+3. [SSH key profiles](#3-ssh-key-profiles) — `-sk`, `--ssh-key`
+4. [Version](#4-version) — `steamroller version`
+5. [Inventory management](#5-inventory-management) — `inventory create`, `add`, `del`, `list`
+6. [Doctor](#6-doctor) — `steamroller doctor`
+7. [Effective configuration](#7-effective-configuration) — `steamroller config`
+8. [Connectivity](#8-connectivity) — `steamroller connectivity`
+9. [Precheck](#9-precheck) — `steamroller precheck`
+10. [Precheck with repository quarantine](#10-precheck-with-repository-quarantine) — `precheck --repo-off`
+11. [Standalone repository quarantine](#11-standalone-repository-quarantine) — `steamroller repo-off`
+12. [Controlled sequential reboot](#12-controlled-sequential-reboot) — `steamroller reboot`
+13. [Interactive DNF update](#13-interactive-single-host-dnf-update) — `steamroller update`
+14. [Report status and comparison](#14-report-status) — `steamroller status`, `steamroller diff`
+15. [Satellite environment expectations](#15-satellite-environment-expectations) — environment configuration
+16. [Standalone Satellite diagnostic](#16-standalone-satellite-diagnostic) — `test_satellite_check.sh`
+17. [Exit behavior](#17-exit-behavior) — results and error handling
+
+### Complete command synopsis
+
+`strl` accepts the same syntax as `steamroller`:
+
+```text
+steamroller version
+steamroller doctor ENVIRONMENT
+steamroller config [ENVIRONMENT]
+steamroller inventory {create|add|del|list} [options]
+steamroller connectivity ENVIRONMENT [--host HOST ...] [-q|--quiet] [-sk|--ssh-key KEY_OR_PROFILE]
+steamroller precheck ENVIRONMENT [--host HOST ...] [-q|--quiet] [--repo-off] [-sk|--ssh-key KEY_OR_PROFILE]
+steamroller repo-off ENVIRONMENT [--host HOST ...] [-q|--quiet] [-sk|--ssh-key KEY_OR_PROFILE]
+steamroller reboot ENVIRONMENT --host HOST [--host HOST ...] [-q|--quiet] [-sk|--ssh-key KEY_OR_PROFILE] [--confirm] [--timeout SECONDS]
+steamroller update ENVIRONMENT --host HOST [-sk|--ssh-key KEY_OR_PROFILE] [-F|--force] [--allow-dnf-check-failure] [--preserve-postgresql-unit {backup|restore}]
+steamroller status [--host HOST]
+steamroller diff --host HOST --from RUN_ID --to RUN_ID
+```
+
 ## 1. Install the source command and completion
 
 Supported control nodes are RHEL 9 and RHEL 10. RHEL 8.6 or later is available
@@ -70,7 +108,7 @@ steamroller precheck ENVIRONMENT -sk <Tab><Tab>
 ```
 
 Completion suggests commands, environments, inventory hosts, SSH profiles,
-and context-specific options.
+report hosts, PRECHECK RUN IDs, and context-specific options.
 
 ## 3. SSH key profiles
 
@@ -266,7 +304,7 @@ Precheck is read-only unless `--repo-off` is explicitly supplied. It collects:
 - uptime severity and reboot requirement;
 - RHSM/CDN/Satellite identity and repositories;
 - DNF health and available updates;
-- PostgreSQL RPMs, vendor, provenance, and available versions;
+- PostgreSQL RPMs, vendor, provenance, available versions, and service PGDATA;
 - disk capacity, local-filesystem inode usage, fstab mounts, and read-only state;
 - network and NetworkManager information;
 - running, enabled, and failed systemd units;

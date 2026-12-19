@@ -127,7 +127,21 @@ grep -q '^Version:[[:space:]]*0.3.5$' packaging/rpm/steamroller.spec
 grep -q 'Current version: \*\*0.3.5\*\*' README.md
 grep -q '# SteamRoller 0.3.5' docs/HOWTO.it.md
 grep -q 'Indice degli argomenti e dei comandi' docs/HOWTO.it.md
+grep -q 'Topics and command index' docs/HOWTO.md
 grep -q 'steamroller diff --host' docs/HOWTO.it.md
+for operator_guide in docs/HOWTO.md docs/HOWTO.it.md; do
+    grep -q 'steamroller version' "$operator_guide"
+    grep -q 'steamroller doctor ENVIRONMENT' "$operator_guide"
+    grep -q 'steamroller config \[ENVIRONMENT\]' "$operator_guide"
+    grep -q 'steamroller inventory {create|add|del|list}' "$operator_guide"
+    grep -q 'steamroller connectivity ENVIRONMENT' "$operator_guide"
+    grep -q 'steamroller precheck ENVIRONMENT' "$operator_guide"
+    grep -q 'steamroller repo-off ENVIRONMENT' "$operator_guide"
+    grep -q 'steamroller reboot ENVIRONMENT --host HOST' "$operator_guide"
+    grep -q 'steamroller update ENVIRONMENT --host HOST' "$operator_guide"
+    grep -q 'steamroller status \[--host HOST\]' "$operator_guide"
+    grep -q 'steamroller diff --host HOST --from RUN_ID --to RUN_ID' "$operator_guide"
+done
 grep -q 'RHEL 8.6+ control-node mini-HOWTO' README.md
 grep -q 'RHEL 7.0-7.9, RHEL 8.0-8.10, and RHEL 9.x' roles/precheck/tasks/main.yml
 grep -q 'Managed OS policy: RHEL 7.0-7.9 assessment' scripts/show_config.py

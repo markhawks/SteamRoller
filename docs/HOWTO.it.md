@@ -1,10 +1,10 @@
 # SteamRoller 0.3.5 — Guida operativa
 
+[English version](HOWTO.md)
+
 Questo documento descrive tutti i comandi SteamRoller disponibili nella
 versione 0.3.5. Gli esempi presuppongono che i sorgenti siano in
 `/root/SteamRoller` e che i comandi vengano eseguiti come `root`.
-
-[English version](HOWTO.md)
 
 ## Indice degli argomenti e dei comandi
 
@@ -25,6 +25,24 @@ versione 0.3.5. Gli esempi presuppongono che i sorgenti siano in
 15. [Valori Satellite attesi](#15-valori-satellite-attesi-per-ambiente) — configurazione per ambiente
 16. [Diagnostica Satellite standalone](#16-diagnostica-satellite-standalone) — `test_satellite_check.sh`
 17. [Codici di uscita](#17-comportamento-dei-codici-di-uscita) — risultati e gestione degli errori
+
+### Sintassi completa dei comandi
+
+`strl` accetta la stessa sintassi di `steamroller`:
+
+```text
+steamroller version
+steamroller doctor ENVIRONMENT
+steamroller config [ENVIRONMENT]
+steamroller inventory {create|add|del|list} [opzioni]
+steamroller connectivity ENVIRONMENT [--host HOST ...] [-q|--quiet] [-sk|--ssh-key CHIAVE_O_PROFILO]
+steamroller precheck ENVIRONMENT [--host HOST ...] [-q|--quiet] [--repo-off] [-sk|--ssh-key CHIAVE_O_PROFILO]
+steamroller repo-off ENVIRONMENT [--host HOST ...] [-q|--quiet] [-sk|--ssh-key CHIAVE_O_PROFILO]
+steamroller reboot ENVIRONMENT --host HOST [--host HOST ...] [-q|--quiet] [-sk|--ssh-key CHIAVE_O_PROFILO] [--confirm] [--timeout SECONDI]
+steamroller update ENVIRONMENT --host HOST [-sk|--ssh-key CHIAVE_O_PROFILO] [-F|--force] [--allow-dnf-check-failure] [--preserve-postgresql-unit {backup|restore}]
+steamroller status [--host HOST]
+steamroller diff --host HOST --from RUN_ID --to RUN_ID
+```
 
 ## 1. Installazione dai sorgenti e completamento Bash
 
