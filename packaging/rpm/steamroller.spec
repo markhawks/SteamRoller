@@ -44,7 +44,7 @@ install -m 0755 scripts/manage_inventory.py %{buildroot}/opt/steamroller/scripts
 install -m 0755 scripts/resolve_ssh_key.py %{buildroot}/opt/steamroller/scripts/resolve_ssh_key.py
 install -m 0755 scripts/inventory_hostnames.py %{buildroot}/opt/steamroller/scripts/inventory_hostnames.py
 install -m 0755 scripts/run_dnf_update.py %{buildroot}/opt/steamroller/scripts/run_dnf_update.py
-install -m 0644 VERSION README.md %{buildroot}/opt/steamroller/
+install -m 0644 VERSION README.md README.it.md %{buildroot}/opt/steamroller/
 install -m 0644 completions/steamroller.bash \
     %{buildroot}%{_datadir}/bash-completion/completions/steamroller
 cp -a playbooks/. %{buildroot}/opt/steamroller/playbooks/
@@ -58,7 +58,7 @@ ln -s /opt/steamroller/bin/steamroller %{buildroot}%{_bindir}/strl
 
 %files
 %license LICENSE
-%doc README.md
+%doc README.md README.it.md docs/HOWTO.md docs/HOWTO.it.md
 /opt/steamroller
 %{_bindir}/steamroller
 %{_bindir}/strl

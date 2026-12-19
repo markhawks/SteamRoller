@@ -7,7 +7,8 @@ Prepared: 2026-12-19
 - Version: `0.3.5`
 - Branch: `main`
 - License: AGPL-3.0-or-later
-- Source workflow validated primarily against real RHEL 9 systems.
+- Recommended control node: RHEL 10; current operational use includes RHEL
+  10.3 and RHEL 8.10 control nodes.
 - Managed-host policy: RHEL 7.0-7.9 assessment-only; RHEL 8.0-8.10 and RHEL
   9.x assessment/update.
 

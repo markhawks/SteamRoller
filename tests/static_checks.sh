@@ -34,6 +34,7 @@ required_files=(
     scripts/test_satellite_check.sh
     setup/manual/install-source-path.sh
     setup/README.md
+    README.it.md
     completions/steamroller.bash
     ssh-keys/README.md
     docs/HOWTO.md
@@ -65,7 +66,7 @@ done
 
 forbidden_identifiers='mena''rini|mcd''lnx|men''lnx|mcd''l|10[.]1[.]2[.]70|192[.]168[.]124[.]98|rh98''virt|server0''[1-9]|app0''[1-9]|alfresco-?''dev|ipm-''dev|idm-prod(-lux)?|netbackup-prod'
 publishable_paths=(
-    .gitignore LICENSE Makefile PROJECT_STATUS.md README.md SESSION_HANDOFF.md
+    .gitignore LICENSE Makefile PROJECT_STATUS.md README.md README.it.md SESSION_HANDOFF.md
     STEAMROLLER_PROJECT_EN.md VERSION ansible.cfg bin completions config docs
     packaging playbooks roles scripts setup tests ssh-keys/README.md
     inventories/dev/hosts.yml.example inventories/dev/steamroller.yml.example
@@ -142,7 +143,8 @@ for operator_guide in docs/HOWTO.md docs/HOWTO.it.md; do
     grep -q 'steamroller status \[--host HOST\]' "$operator_guide"
     grep -q 'steamroller diff --host HOST --from RUN_ID --to RUN_ID' "$operator_guide"
 done
-grep -q 'RHEL 8.6+ control-node mini-HOWTO' README.md
+grep -q 'Recommended RHEL 10 control-node installation' README.md
+grep -q 'Installazione consigliata del control node RHEL 10' README.it.md
 grep -q 'RHEL 7.0-7.9, RHEL 8.0-8.10, and RHEL 9.x' roles/precheck/tasks/main.yml
 grep -q 'Managed OS policy: RHEL 7.0-7.9 assessment' scripts/show_config.py
 grep -q 'update --assumeno' roles/precheck/tasks/main.yml

@@ -8,8 +8,9 @@ Status: version 0.3.5 released; core update and reboot workflows validated on
 real RHEL 9 systems, RHEL 7 assessment implemented, and full RHEL 7/8 managed-
 host validation pending
 
-Control-node compatibility: RHEL 9/10 supported; RHEL 8.6+ with Python 3.6 is
-experimental and pending complete workflow validation.
+Control-node compatibility: RHEL 10 recommended; current operational use on
+RHEL 10.3 and RHEL 8.10; RHEL 9 supported. RHEL 8.10 uses the source workflow
+and system Python 3.6 compatibility path.
 
 License: AGPL-3.0-or-later
 
@@ -255,7 +256,8 @@ requires validation on a non-production host containing a customized unit.
 - expand negative-path testing for DNF locks, damaged RPM state, missing mounts,
   inode exhaustion, and hosts that do not return after reboot;
 - validate source installation from clean RHEL 9 and RHEL 10 control nodes;
-- validate the complete workflow from a clean RHEL 8.6+ control node;
+- repeat clean-install validation on representative RHEL 8.10 and RHEL 10
+  control nodes;
 - validate precheck, update, PostgreSQL protection, and reboot against RHEL 8
   managed hosts across representative minor releases;
 - complete read-only precheck validation against representative RHEL 7 systems

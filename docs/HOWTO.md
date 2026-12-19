@@ -45,9 +45,10 @@ steamroller diff --host HOST --from RUN_ID --to RUN_ID
 
 ## 1. Install the source command and completion
 
-Supported control nodes are RHEL 9 and RHEL 10. RHEL 8.6 or later is available
-as an experimental control node and uses its system Python 3.6. Install its
-requirements with:
+RHEL 10 is the recommended control-node platform; the currently exercised
+baseline is RHEL 10.3. SteamRoller is also in operational use from a RHEL 8.10
+source checkout and remains compatible with its system Python 3.6. RHEL 9 is
+supported. Install the requirements with:
 
 ```bash
 dnf install -y ansible-core python3 python3-pyyaml git openssh-clients \

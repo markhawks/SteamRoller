@@ -1,5 +1,7 @@
 # SteamRoller
 
+[README italiano](README.it.md)
+
 <p align="center">
   <img src="docs/assets/steamroller-banner.jpeg"
        alt="SteamRoller automated RHEL validation"
@@ -7,8 +9,9 @@
 </p>
 
 SteamRoller is an operator-oriented Ansible tool for assessing remote Red Hat
-Enterprise Linux 7.0-7.9, RHEL 8.0-8.10, and RHEL 9 systems from a RHEL 9 or
-RHEL 10 control node. It provides
+Enterprise Linux 7.0-7.9, RHEL 8.0-8.10, and RHEL 9 systems. RHEL 10 is the
+recommended control-node platform. Current operational use includes RHEL 8.10
+and RHEL 10.3 control nodes. It provides
 multi-host prechecks, persistent evidence, repository safety controls, and a
 confirmed sequential multi-host reboot workflow.
 
@@ -53,17 +56,58 @@ assignments, or coordinate clusters and HA applications.
 
 Control node:
 
-- RHEL 9 or RHEL 10;
+- RHEL 10 recommended;
+- currently exercised on RHEL 10.3 and RHEL 8.10 control nodes;
+- RHEL 9 remains supported;
 - Ansible Core;
 - Python 3 and PyYAML;
 - OpenSSH client and `ping`;
 - Git for source-based installation.
 
-RHEL 8.6 or later can be used as an experimental source-based control node.
-SteamRoller scripts are compatible with the system Python 3.6 shipped by
-RHEL 8, but the RHEL 8 control-node workflow still requires full validation.
+RHEL 8.10 is used as a source-based compatibility control node. SteamRoller
+scripts remain compatible with its system Python 3.6. New control-node
+installations should prefer RHEL 10 unless an existing operational constraint
+requires RHEL 8.10.
 
-### RHEL 8.6+ control-node mini-HOWTO
+### Recommended RHEL 10 control-node installation
+
+Verify release, registration, and enabled repositories:
+
+```bash
+cat /etc/redhat-release
+subscription-manager identity
+subscription-manager status
+dnf repolist --enabled
+```
+
+Install the source-workflow requirements:
+
+```bash
+dnf install -y \
+  ansible-core \
+  python3 \
+  python3-pyyaml \
+  git \
+  openssh-clients \
+  iputils \
+  bash-completion
+```
+
+Download and activate SteamRoller:
+
+```bash
+cd /root
+git clone https://github.com/markhawks/SteamRoller.git
+cd SteamRoller
+./setup/manual/install-source-path.sh
+source /root/.bashrc
+steamroller version
+```
+
+The currently exercised recommended baseline is RHEL 10.3. The generic RHEL
+10 procedure intentionally avoids pinning SteamRoller to one minor release.
+
+### RHEL 8.10 compatibility control-node mini-HOWTO
 
 Confirm the RHEL release and registration:
 
@@ -413,6 +457,7 @@ threshold, precheck reports include a complete suggested reboot command.
 
 ## Documentation
 
+- [README italiano](README.it.md)
 - [Complete command HOWTO](docs/HOWTO.md)
 - [Guida operativa completa in italiano](docs/HOWTO.it.md)
 - [Project status](PROJECT_STATUS.md)
