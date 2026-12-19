@@ -39,6 +39,8 @@ required_files=(
     ssh-keys/README.md
     docs/HOWTO.md
     docs/HOWTO.it.md
+    docs/session-history/README.md
+    docs/session-history/v0.3.5.md
     docs/RELEASE_NOTES_0.2.0.md
     docs/RELEASE_NOTES_0.3.0.md
     docs/RELEASE_NOTES_0.3.1.md
@@ -145,6 +147,7 @@ for operator_guide in docs/HOWTO.md docs/HOWTO.it.md; do
 done
 grep -q 'Recommended RHEL 10 control-node installation' README.md
 grep -q 'Installazione consigliata del control node RHEL 10' README.it.md
+grep -q 'docs/session-history/v0.3.5.md' SESSION_HANDOFF.md
 grep -q 'RHEL 7.0-7.9, RHEL 8.0-8.10, and RHEL 9.x' roles/precheck/tasks/main.yml
 grep -q 'Managed OS policy: RHEL 7.0-7.9 assessment' scripts/show_config.py
 grep -q 'update --assumeno' roles/precheck/tasks/main.yml

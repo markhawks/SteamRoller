@@ -2,6 +2,11 @@
 
 Prepared: 2026-12-19
 
+Version-specific closure history is stored in
+`docs/session-history/v0.3.5.md`. At every future session closure, append a
+dated entry to the current version file. When the version changes, create a
+new `docs/session-history/vVERSION.md` file and preserve older files unchanged.
+
 ## Current release
 
 - Version: `0.3.5`
