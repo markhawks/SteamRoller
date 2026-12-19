@@ -47,7 +47,7 @@ usage() {
         '       steamroller config [ENVIRONMENT]' \
         '       steamroller inventory {create|add|del|list} [options]' \
         '       steamroller doctor ENVIRONMENT' \
-        '       steamroller status' \
+        '       steamroller status [--host HOST]' \
         '       steamroller version'
 }
 
@@ -62,7 +62,7 @@ if [[ "$action" == "version" ]]; then
 fi
 
 if [[ "$action" == "status" ]]; then
-    exec python3 "${APP_ROOT}/scripts/list_reports.py" --report-root "$REPORT_ROOT"
+    exec python3 "${APP_ROOT}/scripts/list_reports.py" --report-root "$REPORT_ROOT" "$@"
 fi
 
 if [[ "$action" == "inventory" ]]; then

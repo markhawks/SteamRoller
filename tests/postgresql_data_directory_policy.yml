@@ -1,0 +1,38 @@
+---
+- name: Validate PostgreSQL service data-directory policy
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    steamroller_default_unit_lines:
+      - "Environment=PGDATA=/var/lib/pgsql/data"
+    steamroller_custom_unit_lines:
+      - "Environment=PGDATA=/var/lib/pgsql/data"
+      - "Environment=PGDATA=/srv/postgresql/cluster-a"
+  tasks:
+    - name: Extract default and effective customized PGDATA values
+      ansible.builtin.set_fact:
+        steamroller_default_pgdata_candidates: >-
+          {{ steamroller_default_unit_lines |
+             select('match', '^\s*Environment=.*PGDATA=') |
+             map('regex_replace', '^.*PGDATA=([^" ]+).*$','\1') | list }}
+        steamroller_custom_pgdata_candidates: >-
+          {{ steamroller_custom_unit_lines |
+             select('match', '^\s*Environment=.*PGDATA=') |
+             map('regex_replace', '^.*PGDATA=([^" ]+).*$','\1') | list }}
+
+    - name: Assert default PGDATA passes
+      ansible.builtin.assert:
+        that:
+          - (steamroller_default_pgdata_candidates | last) == '/var/lib/pgsql/data'
+          - >-
+            ('PASS' if (steamroller_default_pgdata_candidates | last) ==
+             '/var/lib/pgsql/data' else 'WARNING') == 'PASS'
+
+    - name: Assert the last effective non-default PGDATA warns
+      ansible.builtin.assert:
+        that:
+          - (steamroller_custom_pgdata_candidates | last) == '/srv/postgresql/cluster-a'
+          - >-
+            ('PASS' if (steamroller_custom_pgdata_candidates | last) ==
+             '/var/lib/pgsql/data' else 'WARNING') == 'WARNING'

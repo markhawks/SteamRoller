@@ -372,6 +372,12 @@ List runs with:
 steamroller status
 ```
 
+Filter the local report list by host when needed:
+
+```bash
+steamroller status --host db-a01.ops.example
+```
+
 ## Configuration and security
 
 - global defaults: `config/steamroller.yml`;

@@ -115,6 +115,8 @@ POSTGRESQL DETAILS
 ------------------
 Installed: {{ steamroller_postgresql_package_records | length > 0 }}
 Package source: {{ steamroller_postgresql_source }}
+Configured data directory: {{ steamroller_postgresql_data_directory }}
+Data directory check: {{ 'PASS (default)' if steamroller_postgresql_data_directory == '/var/lib/pgsql/data' else ('NOT APPLICABLE' if steamroller_postgresql_data_directory == 'NOT INSTALLED' else 'WARNING (non-default or not detected)') }}
 Installed packages:
 {% for package in steamroller_postgresql_package_records %}- {{ package }}
 {% else %}- none

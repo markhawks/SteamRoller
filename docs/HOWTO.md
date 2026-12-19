@@ -581,6 +581,19 @@ permanent solution is to migrate local directives to:
 steamroller status
 ```
 
+This lists every report stored on the control node. To list only the reports
+for one host, use:
+
+```bash
+steamroller status --host db-a01.ops.example
+```
+
+Host-name completion is populated from the existing report directories:
+
+```bash
+steamroller status --host <TAB><TAB>
+```
+
 Shows server, local execution time, UTC run ID, and operation type. Types
 include `CONNECTIVITY`, `PRECHECK`, `REPO-OFF`, `REBOOT`, `DNF-UPDATE`, and
 incomplete runs.

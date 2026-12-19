@@ -38,6 +38,26 @@ _steamroller_key_profiles() {
     done
 }
 
+_steamroller_report_root() {
+    local executable source_root
+    executable="$(type -P steamroller 2>/dev/null || type -P strl 2>/dev/null)" || return
+    executable="$(readlink -f "$executable" 2>/dev/null)" || return
+    source_root="$(cd "$(dirname "$executable")/.." 2>/dev/null && pwd)" || return
+    if [[ -d "$source_root/reports" ]]; then
+        printf '%s\n' "$source_root/reports"
+    elif [[ -d /var/lib/steamroller/reports ]]; then
+        printf '%s\n' /var/lib/steamroller/reports
+    fi
+}
+
+_steamroller_report_hosts() {
+    local root directory
+    root="$(_steamroller_report_root)" || return
+    for directory in "$root"/*; do
+        [[ -d "$directory" ]] && printf '%s\n' "${directory##*/}"
+    done
+}
+
 _steamroller_inventory_hosts() {
     local environment="$1"
     local root inventory executable source_root
@@ -147,6 +167,13 @@ _steamroller() {
                 COMPREPLY=( $(compgen -A hostname -- "$current") )
             else
                 _steamroller_complete_inventory_action "$inventory_action" "$current"
+            fi
+            ;;
+        status)
+            if [[ "$previous" == "--host" ]]; then
+                COMPREPLY=( $(compgen -W "$(_steamroller_report_hosts)" -- "$current") )
+            else
+                COMPREPLY=( $(compgen -W '--host' -- "$current") )
             fi
             ;;
     esac

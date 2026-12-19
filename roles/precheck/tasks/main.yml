@@ -144,6 +144,16 @@
   register: steamroller_postgresql_packages
   failed_when: false
 
+- name: Collect PostgreSQL service unit definition
+  ansible.builtin.command:
+    argv:
+      - systemctl
+      - cat
+      - postgresql.service
+  changed_when: false
+  register: steamroller_postgresql_unit
+  failed_when: false
+
 - name: Collect filesystem usage
   ansible.builtin.command: df -hP
   changed_when: false
@@ -256,6 +266,10 @@
     steamroller_postgresql_package_records: >-
       {{ steamroller_postgresql_packages.stdout_lines | default([]) |
          reject('equalto', '') | sort | list }}
+    steamroller_postgresql_pgdata_candidates: >-
+      {{ steamroller_postgresql_unit.stdout_lines | default([]) |
+         select('match', '^\s*Environment=.*PGDATA=') |
+         map('regex_replace', '^.*PGDATA=([^" ]+).*$','\1') | list }}
     steamroller_failed_service_lines: >-
       {{ steamroller_failed_services.stdout_lines | default([]) |
          reject('equalto', '') | list }}
@@ -308,6 +322,15 @@
          ('MIXED' if (steamroller_postgresql_pgdg_detected and steamroller_postgresql_redhat_detected) else
           ('COMMUNITY (PGDG)' if steamroller_postgresql_pgdg_detected else
            ('RED HAT' if steamroller_postgresql_redhat_detected else 'UNKNOWN'))) }}
+
+- name: Determine PostgreSQL configured data directory
+  ansible.builtin.set_fact:
+    steamroller_postgresql_data_directory: >-
+      {{ 'NOT INSTALLED'
+         if steamroller_postgresql_package_records | length == 0 else
+         ((steamroller_postgresql_pgdata_candidates | last)
+          if steamroller_postgresql_pgdata_candidates | length > 0 else
+          'NOT DETECTED') }}
 
 - name: Determine planned running kernel
   ansible.builtin.set_fact:
@@ -575,6 +598,12 @@
           {{ 'FAIL' if steamroller_postgresql_packages.rc != 0 else
              ('WARNING' if steamroller_postgresql_source in ['MIXED', 'UNKNOWN'] else 'PASS') }}
         duration: "{{ steamroller_postgresql_packages.delta | default('n/a') }}"
+      - name: postgresql_data_directory
+        status: >-
+          {{ 'PASS'
+             if steamroller_postgresql_data_directory in ['NOT INSTALLED', '/var/lib/pgsql/data']
+             else 'WARNING' }}
+        duration: "{{ steamroller_postgresql_unit.delta | default('n/a') }}"
       - name: filesystem_usage
         status: >-
           {{ 'FAIL' if (steamroller_df.rc != 0 or
@@ -967,6 +996,23 @@
       {{ steamroller_warnings + ['PostgreSQL package provenance could not be classified'] }}
   when: steamroller_postgresql_source == 'UNKNOWN'
 
+- name: Add unavailable PostgreSQL data-directory warning
+  ansible.builtin.set_fact:
+    steamroller_warnings: >-
+      {{ steamroller_warnings +
+         ['Unable to determine PGDATA from postgresql.service'] }}
+  when: steamroller_postgresql_data_directory == 'NOT DETECTED'
+
+- name: Add non-default PostgreSQL data-directory warning
+  ansible.builtin.set_fact:
+    steamroller_warnings: >-
+      {{ steamroller_warnings +
+         ['PostgreSQL service uses non-default PGDATA: ' +
+          steamroller_postgresql_data_directory] }}
+  when:
+    - steamroller_postgresql_data_directory not in
+      ['NOT INSTALLED', 'NOT DETECTED', '/var/lib/pgsql/data']
+
 - name: Determine final precheck status
   ansible.builtin.set_fact:
     steamroller_precheck_status: >-
@@ -1051,6 +1097,9 @@
       postgresql:
         installed: "{{ steamroller_postgresql_package_records | length > 0 }}"
         source: "{{ steamroller_postgresql_source }}"
+        data_directory: "{{ steamroller_postgresql_data_directory }}"
+        data_directory_default: >-
+          {{ steamroller_postgresql_data_directory == '/var/lib/pgsql/data' }}
         installed_packages: "{{ steamroller_postgresql_package_records }}"
         available_updates: "{{ steamroller_postgresql_updates }}"
       repositories:
@@ -1195,6 +1244,9 @@
         POSTGRESQL PACKAGE INVENTORY
         INSTALLED={{ steamroller_postgresql_package_records | length > 0 }}
         SOURCE={{ steamroller_postgresql_source }}
+        SERVICE_UNIT=postgresql.service
+        CONFIGURED_DATA_DIRECTORY={{ steamroller_postgresql_data_directory }}
+        DATA_DIRECTORY_CHECK={{ 'PASS_DEFAULT' if steamroller_postgresql_data_directory == '/var/lib/pgsql/data' else ('NOT_APPLICABLE' if steamroller_postgresql_data_directory == 'NOT INSTALLED' else 'WARNING') }}
 
         INSTALLED PACKAGES
         {% for package in steamroller_postgresql_package_records %}{{ package }}

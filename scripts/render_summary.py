@@ -535,6 +535,7 @@ def main() -> int:
             postgresql = row.get("postgresql", {}) or {}
             installed = bool(postgresql.get("installed", False))
             source = str(postgresql.get("source", "UNKNOWN"))
+            data_directory = str(postgresql.get("data_directory", "NOT DETECTED"))
             packages = list(postgresql.get("installed_packages", []) or [])
             updates = list(postgresql.get("available_updates", []) or [])
             source_result = "WARNING" if source in {"MIXED", "UNKNOWN"} else "PASS"
@@ -542,6 +543,16 @@ def main() -> int:
             print(f"{palette.bold}{server}{palette.reset}")
             print(f"  PostgreSQL installed: {'yes' if installed else 'no'}")
             print(f"  Package source: {source} [{palette.status(source_result)}]")
+            if not installed:
+                data_directory_result = "PASS"
+            elif data_directory == "/var/lib/pgsql/data":
+                data_directory_result = "PASS"
+            else:
+                data_directory_result = "WARNING"
+            print(
+                f"  Configured data directory: {data_directory} "
+                f"[{palette.status(data_directory_result)}]"
+            )
             print("  Installed packages:")
             installed_versions = {}  # type: Dict[str, str]
             if packages:

@@ -4,7 +4,7 @@
 import argparse
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import List, Tuple
+from typing import List, Optional, Tuple
 
 
 def run_time(run_id: str) -> str:
@@ -33,19 +33,15 @@ def run_type(directory: Path) -> str:
     return "INCOMPLETE"
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--report-root", required=True)
-    args = parser.parse_args()
-    report_root = Path(args.report_root)
-
-    if not report_root.is_dir():
-        print(f"No reports found in {report_root}")
-        return 0
-
+def collect_rows(
+    report_root: Path, host: Optional[str] = None
+) -> List[Tuple[str, str, str, str]]:
     rows = []  # type: List[Tuple[str, str, str, str]]
+    requested_host = host.lower() if host else None
     for server_directory in report_root.iterdir():
         if not server_directory.is_dir():
+            continue
+        if requested_host and server_directory.name.lower() != requested_host:
             continue
         for run_directory in server_directory.iterdir():
             if not run_directory.is_dir():
@@ -59,9 +55,27 @@ def main() -> int:
                     run_type(run_directory),
                 )
             )
+    return rows
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--report-root", required=True)
+    parser.add_argument("--host", help="show reports only for this host")
+    args = parser.parse_args()
+    report_root = Path(args.report_root)
+
+    if not report_root.is_dir():
+        print(f"No reports found in {report_root}")
+        return 0
+
+    rows = collect_rows(report_root, args.host)
 
     if not rows:
-        print(f"No reports found in {report_root}")
+        if args.host:
+            print(f"No reports found for host {args.host} in {report_root}")
+        else:
+            print(f"No reports found in {report_root}")
         return 0
 
     rows.sort(key=lambda row: row[2], reverse=True)

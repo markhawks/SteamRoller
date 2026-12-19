@@ -1,6 +1,6 @@
 # SteamRoller Session Handoff
 
-Prepared: 2026-11-20
+Prepared: 2026-12-19
 
 ## Current release
 
@@ -28,6 +28,30 @@ Prepared: 2026-11-20
   resolvable pre-existing findings are warnings, while failed simulations and
   new post-update findings remain blocking.
 
+## Post-release changes on main
+
+The following changes were completed and tested after the `0.3.4` release:
+
+- precheck reads the effective `postgresql.service` definition with
+  `systemctl cat`;
+- the configured `Environment=PGDATA` value is included in terminal output,
+  `precheck.txt`, `postgresql.txt`, `summary.json`, and `checks.json`;
+- `/var/lib/pgsql/data` is classified as the default and passes;
+- a different or undetectable PGDATA value is reported as a non-blocking
+  warning;
+- the check does not resolve symbolic links, inspect storage, or change the
+  managed host;
+- `tests/postgresql_data_directory_policy.yml` validates default and
+  non-default behavior.
+- `status --host HOST` filters the local report table by host without
+  contacting managed systems;
+- status host matching is case-insensitive and Bash completion proposes hosts
+  found in existing report directories;
+- `tests/test_list_reports.py` covers filtered and unfiltered report listing.
+
+These changes remain part of version `0.3.4` on `main`; no additional release
+tag was created.
+
 ## Open operational investigation
 
 - One Satellite-managed host reports its RHSM consumer name as an IPv4 address
@@ -52,6 +76,7 @@ bash tests/static_checks.sh
 ansible-playbook --syntax-check playbooks/00-connectivity.yml
 ansible-playbook --syntax-check playbooks/10-precheck.yml
 ansible-playbook --syntax-check playbooks/15-repo-off.yml
+ansible-playbook -i localhost, tests/postgresql_data_directory_policy.yml
 ```
 
 ## Next priorities

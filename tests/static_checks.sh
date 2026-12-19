@@ -44,10 +44,12 @@ required_files=(
     docs/RELEASE_NOTES_0.3.4.md
     packaging/rpm/steamroller.spec
     tests/test_dnf_update.py
+    tests/test_list_reports.py
     tests/managed_os_policy.yml
     tests/rhel7_precheck_policy.yml
     tests/inode_mount_policy.yml
     tests/dnf_check_detail_policy.yml
+    tests/postgresql_data_directory_policy.yml
 )
 
 for required_file in "${required_files[@]}"; do
@@ -107,12 +109,14 @@ grep -q '^steamroller_uptime_warning_days: 30$' config/steamroller.yml
 grep -q '^steamroller_uptime_high_days: 90$' config/steamroller.yml
 grep -q '^steamroller_uptime_critical_days: 200$' config/steamroller.yml
 grep -q -- 'update ENVIRONMENT --host HOST' bin/steamroller
+grep -q -- 'status \[--host HOST\]' bin/steamroller
 grep -q -- '--preserve-postgresql-unit' bin/steamroller
 grep -q -- '--allow-dnf-check-failure' bin/steamroller
 grep -q -- '-F|--force|--Force' bin/steamroller
 grep -q 'Suggested reboot command' scripts/render_summary.py
 grep -q 'POSTGRESQL DETAILS' roles/precheck/templates/precheck.txt.j2
 grep -q 'postgresql.txt' roles/precheck/tasks/main.yml
+grep -q 'Configured data directory' roles/precheck/templates/precheck.txt.j2
 grep -qx '0.3.4' VERSION
 grep -q '^Version:[[:space:]]*0.3.4$' packaging/rpm/steamroller.spec
 grep -q 'Current version: \*\*0.3.4\*\*' README.md
@@ -148,9 +152,11 @@ python3 scripts/inventory_hostnames.py --inventory inventories/dev/hosts.yml | g
 python3 -m unittest tests/test_inventory_manager.py
 python3 -m unittest tests/test_ssh_key_resolver.py
 python3 -m unittest tests/test_dnf_update.py
+python3 -m unittest tests/test_list_reports.py
 ansible-playbook -i localhost, tests/managed_os_policy.yml >/dev/null
 ansible-playbook -i localhost, tests/rhel7_precheck_policy.yml >/dev/null
 ansible-playbook -i localhost, tests/inode_mount_policy.yml >/dev/null
 ansible-playbook -i localhost, tests/dnf_check_detail_policy.yml >/dev/null
+ansible-playbook -i localhost, tests/postgresql_data_directory_policy.yml >/dev/null
 
 printf 'Static checks passed.\n'
